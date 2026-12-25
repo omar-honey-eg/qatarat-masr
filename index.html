@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3d2e">
+<title>مواعيد القطارات — سكك حديد مصر</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🚆</span>
+      <div>
+        <h1>مواعيد القطارات</h1>
+        <p class="sub">سكك حديد مصر — بيانات من الموقع الرسمي</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- شاشة البحث -->
+  <main id="home">
+    <section class="card search">
+      <div class="field">
+        <label>من</label>
+        <button class="picker" id="fromBtn" type="button"><span id="fromVal">اختار محطة القيام</span></button>
+      </div>
+      <button class="swap" id="swapBtn" type="button" aria-label="اعكس الاتجاه">⇅</button>
+      <div class="field">
+        <label>إلى</label>
+        <button class="picker" id="toBtn" type="button"><span id="toVal">اختار محطة الوصول</span></button>
+      </div>
+      <div class="field">
+        <label>اليوم</label>
+        <div class="dates" id="dateChips"></div>
+      </div>
+      <button class="go" id="searchBtn" type="button">هات القطارات</button>
+      <p class="note" id="searchNote"></p>
+    </section>
+
+    <section id="myLinesWrap">
+      <div class="sec-head">
+        <h2>خطي</h2>
+        <span class="hint" id="myLinesHint"></span>
+      </div>
+      <div id="myLines" class="lines"></div>
+    </section>
+
+    <section class="card about">
+      <h2>عن البيانات</h2>
+      <p id="aboutText"></p>
+      <p class="small" id="coverageText"></p>
+    </section>
+  </main>
+
+  <!-- شاشة النتائج -->
+  <main id="results" hidden>
+    <div class="res-head">
+      <button class="back" id="backBtn" type="button">→ رجوع</button>
+      <div>
+        <h2 id="resTitle"></h2>
+        <p class="sub" id="resSub"></p>
+      </div>
+    </div>
+    <div id="resList" class="trips"></div>
+  </main>
+
+  <footer class="foot">
+    <span id="updatedLine"></span>
+    <a href="https://enr.gov.eg/o-city/obs/enr/railway/ar/booktickets" target="_blank" rel="noopener">الموقع الرسمي</a>
+  </footer>
+</div>
+
+<!-- شيت اختيار المحطة -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-inner">
+    <div class="sheet-top">
+      <h3 id="sheetTitle">اختار محطة</h3>
+      <button class="x" id="sheetClose" type="button" aria-label="قفل">✕</button>
+    </div>
+    <input id="sheetSearch" type="search" placeholder="دوّر على اسم المحطة…" autocomplete="off">
+    <div id="sheetList" class="station-list"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
