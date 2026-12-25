@@ -120,3 +120,5 @@ h2{font-size:17px}
 .st small{color:var(--muted);font-weight:600;font-size:12px}
 .st[data-cur="1"]{color:var(--brand)}
 .no-res{padding:20px;text-align:center;color:var(--muted);font-size:14px}
+
+.sheet[hidden]{display:none}
